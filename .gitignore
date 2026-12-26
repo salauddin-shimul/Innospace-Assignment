@@ -1,0 +1,131 @@
+# =============================================================================
+# STRICT GITIGNORE — AI Research Take-Home
+# Enforces submission rules:
+#   1. Never commit the task prompt document or notes containing its text
+#   2. Never commit raw or cleaned copies of the dataset
+#   3. Never commit model weights, checkpoints, or cached logits
+#   4. Allow required deliverables: notebook, *.md, results.json, predictions/
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. Task Prompt & Confidential Documents (Rule: Never commit task document)
+# -----------------------------------------------------------------------------
+*.pdf
+*.doc
+*.docx
+*.rtf
+*prompt*
+*Prompt*
+*PROMPT*
+*instructions*
+*takehome*
+*take-home*
+
+# -----------------------------------------------------------------------------
+# 2. Datasets & Data Caches (Rule: Never upload raw or cleaned dataset)
+# -----------------------------------------------------------------------------
+data/
+dataset/
+datasets/
+raw_data/
+clean_data/
+cleaned_data/
+hf_cache/
+.cache/
+Train.csv
+Val.csv
+Test.csv
+
+# Block tabular/serialized data formats globally to prevent accidental dumps
+*.parquet
+*.arrow
+*.feather
+*.tsv
+*.xlsx
+*.xls
+*.sqlite
+*.db
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.csv
+*.jsonl
+
+# EXPLICIT ALLOWLIST: Notebooks, saved test-set predictions, and results.json
+!*.ipynb
+!predictions/
+!predictions/*.csv
+!predictions/*.jsonl
+!predictions/*.json
+!results.json
+
+# -----------------------------------------------------------------------------
+# 3. Model Checkpoints, Weights, Teacher Logits & Training Logs
+# -----------------------------------------------------------------------------
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.h5
+*.onnx
+checkpoints/
+models/
+saved_models/
+teacher_logits/
+logits_cache/
+outputs/
+trainer_output/
+runs/
+wandb/
+logs/
+lightning_logs/
+
+# -----------------------------------------------------------------------------
+# 4. Python, Jupyter & Virtual Environments
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# -----------------------------------------------------------------------------
+# 5. Secrets, Credentials & Environment Variables
+# -----------------------------------------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credentials*
+
+# -----------------------------------------------------------------------------
+# 6. Local AI / Agent Configs, Scratchpads & IDE / OS Metadata
+# -----------------------------------------------------------------------------
+.gemini/
+.claude/
+.cursor/
+.agents/
+.agent/
+CLAUDE.md
+AGENTS.md
+scratch/
+tmp/
+temp/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
